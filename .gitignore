@@ -1,0 +1,16 @@
+.venv/
+.env*
+!.env.example
+__pycache__/
+.*cache/
+*.pyc
+*.db*
+*.sqlite*
+data/*
+!data/sample/
+reports/*
+!reports/.gitkeep
+*.pem
+*.key
+secrets.toml
+.DS_Store

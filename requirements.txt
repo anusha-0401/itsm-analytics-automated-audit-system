@@ -1,0 +1,12 @@
+streamlit>=1.52,<2
+pandas>=2.3,<3
+numpy
+sqlalchemy
+plotly
+scikit-learn
+openpyxl
+reportlab
+PyYAML
+pytest
+ruff
+tabulate

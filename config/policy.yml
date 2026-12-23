@@ -1,0 +1,10 @@
+calendar: elapsed
+business_hours: [9, 18]
+holidays: ['2025-01-01', '2025-12-25']
+targets:
+  P1: [0.5, 4]
+  P2: [1, 8]
+  P3: [4, 24]
+  P4: [8, 48]
+exceptions:
+  - {client: Orbin Vale, priority: P2, ticket_type: Incident, hours: [1, 6]}

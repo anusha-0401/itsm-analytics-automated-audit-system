@@ -1,0 +1,9 @@
+# Runtime and persistence
+
+1. The first Streamlit session creates SQLite tables and generates the demo only if tickets is absent. The export command always rebuilds tickets and clears reviews.
+2. The importer normalizes headings, maps columns, validates dates, removes repeated IDs and logs invalid fields and duplicate candidates. The loader stages a replacement table, swaps it into place and records a run summary.
+3. Each session applies policy settings to the extract. The cached result includes YAML weights and SQLite review decisions. Saving reviews and importing extracts clear cached data. Restart after external database or configuration changes.
+4. Global filters precede independent event windows. Charts, scorecards and reports share the metrics functions. SQL uses stored policy results, which can differ from temporary session overrides.
+5. Risk models train on demand and remain in memory. Report bytes are generated on demand. SQLite actions persist across imports and are associated by client text.
+
+For a shared deployment add authentication, tenant isolation, durable storage, transactional versioning and an append-only review ledger. Protect uploads and exports. The demo is designed for a trusted single operator.

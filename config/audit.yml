@@ -1,0 +1,17 @@
+weights: {ticket_type: 6, priority: 10, category: 6, sub_category: 6, workgroup: 6, response: 10, resolution: 14, remarks: 6, quality: 12, closure: 8, duplicate: 8, reopen: 8}
+weak: [done, ok, resolved, checked]
+minimum_words: 7
+confidence: {evidence: 1.0, heuristic: 0.45, unknown: 0.0, reference: 0.95}
+actions:
+  ticket_type: Verify request against the service catalogue
+  priority: Recalculate priority from impact and urgency
+  category: Validate category with service owner
+  sub_category: Select a catalogue subcategory
+  workgroup: Route to the owning support queue
+  response: Assign a first responder at intake
+  resolution: Escalate before the restoration deadline
+  remarks: Record the fix and validation steps
+  quality: Document diagnosis, intervention and outcome
+  closure: Confirm closure date and user validation
+  duplicate: Link related tickets to a parent
+  reopen: Verify the fix with the requester
