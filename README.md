@@ -1,5 +1,9 @@
 # ITSM Analytics & Automated Audit System
 
+[**Open the live Streamlit dashboard ↗**](https://itsm-analytics-automated-audit-system-6acuubaqbzvlzezvptfozv.streamlit.app/)
+
+Explore 26,000 synthetic tickets. Changes last for your session only. Please use synthetic data for uploads.
+
 ![Python](https://img.shields.io/badge/Python-3.11%2B-2768A2)
 ![Streamlit](https://img.shields.io/badge/Streamlit-dashboard-E34343)
 ![SQLite](https://img.shields.io/badge/SQLite-local-16446B)
