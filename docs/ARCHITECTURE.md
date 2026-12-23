@@ -6,4 +6,4 @@
 4. Global filters precede independent event windows. Charts, scorecards and reports share the metrics functions. SQL uses stored policy results, which can differ from temporary session overrides.
 5. Risk models train on demand and remain in memory. Report bytes are generated on demand. SQLite actions persist across imports and are associated by client text.
 
-For a shared deployment add authentication, tenant isolation, durable storage, transactional versioning and an append-only review ledger. Protect uploads and exports. The demo is designed for a trusted single operator.
+By default each session copies a synthetic SQLite seed into its own in-memory database. Set ITSM_DB only on trusted single-user installations. For production data add authentication, tenant isolation, durable storage, transactional versioning and an append-only review ledger. Protect uploads and exports. The public demo is for synthetic data only.

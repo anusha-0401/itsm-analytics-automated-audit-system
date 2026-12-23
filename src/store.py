@@ -3,6 +3,7 @@ import os
 
 import pandas as pd
 from sqlalchemy import create_engine, inspect, text
+from sqlalchemy.pool import StaticPool
 
 from .core import DATES, transform
 from .demo import generate
@@ -24,8 +25,27 @@ ACTION = [
 ]
 
 
+def memory_database(source=None):
+    """Create an independent SQLite connection for each Streamlit session."""
+    db = create_engine(
+        "sqlite://", poolclass=StaticPool, connect_args={"check_same_thread": False}
+    )
+    if source is None:
+        initialize(db)
+    else:
+        with source.connect() as original, db.connect() as target:
+            original.connection.driver_connection.backup(
+                target.connection.driver_connection
+            )
+    return db
+
+
 def connect(url=None):
     db = create_engine(url or os.getenv("ITSM_DB", "sqlite:///database/service.db"))
+    return initialize(db)
+
+
+def initialize(db):
     with db.begin() as c:
         for query in [
             "create table if not exists actions ("

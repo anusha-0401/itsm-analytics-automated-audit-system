@@ -1,3 +1,5 @@
+import os
+
 import pandas as pd
 import streamlit as st
 
@@ -19,17 +21,32 @@ h1{letter-spacing:-1.4px}section[data-testid=stSidebar] label{font-size:14px}
 
 
 @st.cache_resource
+def demo_source():
+    source = store.memory_database()
+    store.bootstrap(source)
+    return source
+
+
 def database():
-    db = store.connect()
-    store.bootstrap(db)
-    return db
+    if "database" not in st.session_state:
+        if os.environ.get("ITSM_DB"):
+            db = store.connect()
+            store.bootstrap(db)
+        else:
+            db = store.memory_database(demo_source())
+        st.session_state.database = db
+    return st.session_state.database
 
 
-@st.cache_data(show_spinner="Calculating service metrics…")
 def dataset(policy, rules):
-    d, o = store.read(database())
-    d, a = audit(sla(d, policy), o)
-    return d, a, o
+    cached = st.session_state.get("dashboard_cache")
+    if cached is None or cached[:2] != (policy, rules):
+        with st.spinner("Calculating service metrics…"):
+            d, o = store.read(database())
+            d, a = audit(sla(d, policy), o)
+            cached = (policy, rules, d, a, o)
+            st.session_state.dashboard_cache = cached
+    return cached[2:]
 
 
 db = database()
@@ -50,6 +67,12 @@ pages = [
 with st.sidebar:
     st.markdown("## ◈  Relay")
     st.caption("SERVICE OPERATIONS   /   ITSM")
+    if not os.environ.get("ITSM_DB"):
+        st.caption("Public demo · Session-only changes. Use synthetic data only.")
+        st.link_button(
+            "View on GitHub",
+            "https://github.com/anusha-0401/itsm-analytics-automated-audit-system",
+        )
     page = st.radio("Workspace", pages, label_visibility="collapsed")
     i = pages.index(page)
 st.title(page)

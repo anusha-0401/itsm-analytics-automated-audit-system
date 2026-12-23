@@ -44,7 +44,7 @@ def upload(db):
             "Import dataset"
         ):
             load(db, d, log)
-            st.cache_data.clear()
+            st.session_state.pop("dashboard_cache", None)
             st.success("Imported")
     except (ValueError, OSError, KeyError, TypeError) as e:
         st.error(f"Import failed · {e}")

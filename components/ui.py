@@ -258,7 +258,7 @@ def review(db, c, a, overrides):
     )
     if st.button("Save decision", disabled=result is None):
         override(db, ticket, check, result)
-        st.cache_data.clear()
+        st.session_state.pop("dashboard_cache", None)
         st.rerun()
 
 
@@ -314,7 +314,6 @@ def causes(c):
     grid(pareto(c.root_cause), "cause Pareto")
 
 
-@st.cache_data(show_spinner="Training on earlier tickets…")
 def predict(c):
     from src.predict import train
 
@@ -328,7 +327,8 @@ def models(c):
         "Estimates at intake. Synthetic validation does not establish production accuracy. Use a broad, unfiltered period. Status and other retrospective filters can bias evaluation."
     )
     try:
-        results, importance, risk = predict(c)
+        with st.spinner("Training on earlier tickets…"):
+            results, importance, risk = predict(c)
         st.write("Chronological holdout · matrix [[TN, FP], [FN, TP]]")
         st.dataframe(results)
         st.write("Gradient boosting · feature importance")

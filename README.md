@@ -26,7 +26,7 @@ python -m streamlit run app.py --server.address 127.0.0.1
 
 On Windows PowerShell use `py -m venv .venv` and `.\.venv\Scripts\Activate.ps1` for the first two commands. Open the local address printed by Streamlit.
 
-First launch creates database/service.db with 26,000 synthetic tickets from January through December 2025. Seed 42 fixes generated demand, seasonality, peak hours, queue imbalance, bad documentation, dependencies and classification errors. [Inspect 250 example records](data/sample/tickets.csv).
+The default app creates an isolated in-memory database per browser session. For persistent single-user operation set the environment variable `ITSM_DB=sqlite:///database/service.db` before launching. First launch initializes SQLite with 26,000 synthetic tickets from January through December 2025. Seed 42 fixes generated demand, seasonality, peak hours, queue imbalance, bad documentation, dependencies and classification errors. [Inspect 250 example records](data/sample/tickets.csv).
 
 To regenerate the full CSV, XLSX and SQLite versions run `python -m src.store` with the server stopped. **This replaces the ticket extract and clears overrides.** Back up the database first if you have work to keep. Full extracts and generated reports are ignored by Git.
 
@@ -101,7 +101,7 @@ docker run --rm -p 127.0.0.1:8501:8501 -v relay-db:/app/database relay-itsm
 
 The [CI workflow](.github/workflows/ci.yml) covers linting, tests and Streamlit navigation on Linux, macOS and Windows after a push or pull request. Local validation does not establish hosted CI status.
 
-For Streamlit Community Cloud, publish the reviewed source to a connected repository, select main and app.py, and choose Python 3.12. Treat local SQLite storage on hosted runtimes as disposable. Restrict access to trusted demo users. Uploads and writes affect a shared database. No application login or tenant boundary is included.
+For Streamlit Community Cloud, choose main, app.py and Python 3.12. Leave ITSM_DB unset. Only the initial synthetic database is shared. Imports, actions, reviews and calculated results stay in a temporary session. Use synthetic inputs only. Export work before leaving the session.
 
 ## Limits and next steps
 
